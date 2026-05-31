@@ -1,60 +1,106 @@
-import React from "react";
-import { NeuralMap } from "./icons";
+"use client";
+
+import React, { useEffect, useState } from "react";
+
+const suggestions = ["Explain a concept", "Draft a message", "Plan my week"];
 
 export default function ChatStage() {
+  const [prompt, setPrompt] = useState("");
+  const [isThinking, setIsThinking] = useState(false);
+
+  useEffect(() => {
+    const handlePrompt = (event: Event) => {
+      const nextPrompt = (event as CustomEvent<string>).detail;
+      setPrompt(nextPrompt);
+      document.getElementById("prompt")?.focus();
+    };
+
+    window.addEventListener("set-chat-prompt", handlePrompt);
+    return () => window.removeEventListener("set-chat-prompt", handlePrompt);
+  }, []);
+
+  const handleSubmit = () => {
+    if (!prompt.trim()) {
+      document.getElementById("prompt")?.focus();
+      return;
+    }
+
+    setIsThinking(true);
+    window.setTimeout(() => setIsThinking(false), 900);
+  };
+
   return (
-    <div className="chat-stage relative mx-auto w-full max-w-[640px] lg:mr-0">
-      <div className="aura aura-accent absolute -left-8 top-10 hidden h-28 w-28 rounded-full bg-accent/30 blur-3xl sm:block" />
-      <div className="aura aura-primary absolute -right-10 bottom-10 hidden h-36 w-36 rounded-full bg-primary/25 blur-3xl sm:block" />
-      <div className="chat-panel relative overflow-hidden rounded-[1rem] border border-border bg-surface shadow-[0_8px_24px_oklch(0_0_0_/_0.08)]">
-        <NeuralMap />
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <div className="flex items-center gap-2">
+    <div className="chat-stage relative z-10 mx-auto w-full max-w-[640px] fade-in-up delay-200 lg:mr-0">
+      <div className="solid-panel relative overflow-hidden rounded-2xl bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-soft px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-3">
             <span className="chat-status-dot size-2.5 rounded-full bg-accent" />
-            <span className="text-sm font-medium">Guruiji chat</span>
+            <span className="text-sm font-bold text-foreground">AI Guruji chat</span>
           </div>
-          <span className="rounded-full bg-foreground px-3 py-1 text-xs font-medium text-background">
-            Online
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-muted">
+            Ready in seconds
           </span>
         </div>
-        <div className="relative space-y-4 p-4 sm:p-6">
-          <div className="chat-message message-user ml-auto max-w-[82%] rounded-[0.875rem] bg-foreground px-4 py-3 text-sm leading-6 text-background">
-            Help me plan a productive week and draft a polite client update.
+        <div className="relative space-y-5 bg-surface p-5 sm:p-6">
+          <div className="chat-message ml-auto max-w-[86%] rounded-2xl rounded-tr-md bg-navy px-5 py-4 text-sm font-semibold leading-relaxed text-white">
+            Help me turn a rough idea into a practical launch plan.
           </div>
-          <div className="chat-message message-assistant max-w-[88%] rounded-[0.875rem] border border-border bg-background px-4 py-3 text-sm leading-6 text-foreground">
-            Here is a simple plan: choose three outcomes, protect two deep-work blocks,
-            then send this update by 4 PM.
+          <div className="chat-message max-w-[92%] rounded-2xl rounded-tl-md border border-border bg-surface-soft px-5 py-4 text-sm font-medium leading-relaxed text-foreground">
+            Start with the user, the first promise, and one measurable outcome.
+            I can shape a roadmap, write the first announcement, and list the
+            tradeoffs before you commit.
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {["Explain", "Draft", "Plan"].map((item) => (
-              <div
-                className="intent-chip rounded-[0.75rem] bg-background px-3 py-3 text-sm font-medium text-foreground"
+          <div className="grid gap-3 pt-2 sm:grid-cols-3">
+            {suggestions.map((item) => (
+              <button
+                type="button"
+                onClick={() => setPrompt(item)}
+                className="intent-chip rounded-xl border border-border bg-white px-4 py-3 text-left text-xs font-bold text-foreground transition hover:border-accent hover:bg-surface-soft focus:outline-none focus:ring-2 focus:ring-accent"
                 key={item}
               >
                 {item}
-                <div className="mt-2 h-1.5 rounded-full bg-border">
-                  <div className="progress-fill h-full w-2/3 rounded-full bg-primary" />
+                <div className="mt-3 h-1 overflow-hidden rounded-full bg-border">
+                  <div className="h-full w-2/3 rounded-full bg-accent" />
                 </div>
-              </div>
+              </button>
             ))}
           </div>
-          <form id="start" className="prompt-form flex items-center gap-2 rounded-full border border-border bg-background p-2">
+          <form
+            id="start"
+            className="mt-4 rounded-2xl border border-border bg-white p-2 transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent"
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSubmit();
+            }}
+          >
             <label className="sr-only" htmlFor="prompt">
-              Ask AI Guruiji
+              Ask AI Guruji
             </label>
-            <input
-              className="min-w-0 flex-1 bg-transparent px-3 text-sm text-foreground outline-none placeholder:text-muted"
-              id="prompt"
-              name="prompt"
-              placeholder="Ask about anything..."
-              type="text"
-            />
-            <button
-              className="motion-button shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-strong focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
-              type="button"
-            >
-              Ask
-            </button>
+            <div className="flex items-center gap-3">
+              <input
+                aria-describedby="prompt-empty"
+                className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm font-semibold text-foreground outline-none placeholder:text-muted"
+                id="prompt"
+                name="prompt"
+                onChange={(event) => setPrompt(event.target.value)}
+                placeholder="Ask in English or Hindi..."
+                type="text"
+                value={prompt}
+              />
+              <button
+                className="motion-button shrink-0 rounded-full bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:bg-muted"
+                disabled={isThinking}
+                type="submit"
+              >
+                {isThinking ? "Thinking" : "Ask"}
+              </button>
+            </div>
+            {!prompt ? (
+              <p className="px-4 pb-2 text-xs font-medium text-muted" id="prompt-empty">
+                Try a question, a draft, a study topic, or a decision you need
+                to make.
+              </p>
+            ) : null}
           </form>
         </div>
       </div>
