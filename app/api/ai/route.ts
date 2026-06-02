@@ -1,26 +1,26 @@
-import { auth } from "@clerk/nextjs/server";
-import { NextRequest } from "next/server";
-
-import { runAiService } from "@/lib/server/ai-service";
+import { openAIService } from "@/lib/server/ai-service";
+import { aiRequestSchema, aiResponseSchema } from "@/lib/ai-contract";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-  const { userId } = await auth.protect();
   const body = await req.json().catch(() => null);
+  const parsedBody = aiRequestSchema.safeParse(body);
 
-  if (!body || typeof body.prompt !== "string") {
-    return Response.json({ error: "Prompt is required." }, { status: 400 });
+  if (!parsedBody.success) {
+    return NextResponse.json(
+      {
+        message: parsedBody.error.issues[0]?.message ?? "Invalid request.",
+        status: "error",
+      },
+      { status: 400 },
+    );
   }
 
-  const prompt = body.prompt.trim();
-
-  if (!prompt) {
-    return Response.json({ error: "Prompt is required." }, { status: 400 });
-  }
-
-  const result = await runAiService({
-    prompt,
-    userId,
+  const message = await openAIService.assistant(parsedBody.data.question);
+  const responseBody = aiResponseSchema.parse({
+    message,
+    status: "success",
   });
 
-  return Response.json(result);
+  return NextResponse.json(responseBody);
 }
