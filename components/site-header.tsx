@@ -1,4 +1,5 @@
 import React from "react";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { GuruijiMark } from "./icons";
 
 export default function SiteHeader() {
@@ -22,13 +23,25 @@ export default function SiteHeader() {
             >
               What it helps with
             </a>
-            <a
-              href="#use-cases"
-              className="rounded-full px-4 py-2 transition hover:bg-surface-soft hover:text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
-            >
-              For India
-            </a>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button className="rounded-full px-4 py-2 transition hover:bg-surface-soft hover:text-foreground focus:outline-none focus:ring-2 focus:ring-accent">
+                  Login
+                </button>
+              </SignInButton>
+            </Show>
+            <Show when="signed-in">
+              <a
+                href="/dashboard"
+                className="rounded-full px-4 py-2 transition hover:bg-surface-soft hover:text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                Dashboard
+              </a>
+            </Show>
           </nav>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
           <a
             className="motion-button relative inline-flex items-center justify-center rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background sm:px-5"
             href="#start"

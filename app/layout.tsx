@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
+import { ClerkProvider } from "@clerk/nextjs";
 
 const notoSans = Noto_Sans({
   variable: "--font-noto",
@@ -31,7 +32,9 @@ export default function RootLayout({
       className={`${notoSans.variable} ${notoSansDevanagari.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/20 selection:text-navy-deep">
-        {children}
+        <ClerkProvider>
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );
