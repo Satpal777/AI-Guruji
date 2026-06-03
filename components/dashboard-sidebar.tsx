@@ -7,7 +7,7 @@ import { GuruijiMark, CapabilityIcon } from "./icons";
 
 export default function DashboardSidebar() {
   return (
-    <aside className="z-20 flex w-full items-center justify-between border-b border-border bg-surface px-4 py-3 md:sticky md:top-0 md:h-dvh md:w-72 md:shrink-0 md:flex-col md:items-stretch md:border-b-0 md:border-r md:px-0 md:py-0">
+    <aside className="z-20 flex w-full shrink-0 items-center justify-between border-b border-border bg-surface px-4 py-3 md:h-dvh md:w-72 md:flex-col md:items-stretch md:border-b-0 md:border-r md:px-0 md:py-0">
       <div className="flex min-w-0 items-center gap-3 md:block">
         <div className="flex items-center gap-3 md:border-b md:border-border md:p-5">
           <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">

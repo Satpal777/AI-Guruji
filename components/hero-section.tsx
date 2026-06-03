@@ -1,11 +1,38 @@
+"use client";
+
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import ChatStage from "./chat-stage";
 import { MotionLink } from "./motion-button";
 
 export default function HeroSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:min-h-[calc(100vh-72px)] lg:grid-cols-[0.92fr_1.08fr] lg:px-10 lg:pb-24">
-      <div className="bharat-motif absolute right-[-18%] top-4 h-[38rem] w-[38rem] rounded-full opacity-80 pointer-events-none -z-10" />
+      <motion.div
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                rotate: 360,
+                scale: [1, 1.035, 1],
+              }
+        }
+        className="bharat-motif absolute right-[-18%] top-4 h-[38rem] w-[38rem] rounded-full opacity-80 pointer-events-none -z-10"
+        transition={
+          reduceMotion
+            ? undefined
+            : {
+                rotate: { duration: 90, repeat: Infinity, ease: "linear" },
+                scale: {
+                  duration: 10,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+              }
+        }
+      />
       <div className="hero-copy z-10 max-w-3xl">
         <div className="fade-in-up mb-7 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-surface px-4 py-2 text-sm font-bold text-accent-strong shadow-sm">
           <span className="flex size-2 rounded-full bg-accent" />

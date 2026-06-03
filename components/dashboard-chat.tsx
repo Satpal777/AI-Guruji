@@ -8,6 +8,7 @@ import { useAskAi } from "@/hooks/api";
 export default function DashboardChat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isThinking, setIsThinking] = useState(false);
+  const [threadId, setThreadId] = useState<string | undefined>();
   const scrollRef = useRef<HTMLDivElement>(null);
   const { ask } = useAskAi();
 
@@ -27,7 +28,8 @@ export default function DashboardChat() {
     setIsThinking(true);
 
     try {
-      const data = await ask({ question: content });
+      const data = await ask({ question: content, threadId });
+      setThreadId(data.threadId);
       
       // Add AI response
       const aiMessage: Message = { 
@@ -51,8 +53,11 @@ export default function DashboardChat() {
   };
 
   return (
-    <div className="relative flex min-h-0 w-full flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8" ref={scrollRef}>
+    <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden">
+      <div
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 md:px-8 md:py-8"
+        ref={scrollRef}
+      >
         <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-end pb-6">
           <ChatMessageList messages={messages} />
           {isThinking && (

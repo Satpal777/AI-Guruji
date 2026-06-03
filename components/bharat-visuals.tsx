@@ -1,39 +1,61 @@
+"use client";
+
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 export function BharatBackdrop() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      <svg
+      <motion.svg
+        animate={reduceMotion ? undefined : { rotate: 360 }}
         className="absolute -right-24 top-16 h-[34rem] w-[34rem] text-accent opacity-20"
         fill="none"
+        style={{ transformOrigin: "50% 50%" }}
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: 96, ease: "linear", repeat: Infinity }
+        }
         viewBox="0 0 560 560"
       >
-        <circle cx="280" cy="280" r="216" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="280" cy="280" r="154" stroke="currentColor" strokeWidth="1.5" />
-        <path
-          d="M280 64v432M64 280h432M127 127l306 306M433 127 127 433"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="1.5"
-        />
-        {Array.from({ length: 24 }).map((_, index) => {
-          const angle = (index * Math.PI) / 12;
-          const x1 = 280 + Math.cos(angle) * 172;
-          const y1 = 280 + Math.sin(angle) * 172;
-          const x2 = 280 + Math.cos(angle) * 216;
-          const y2 = 280 + Math.sin(angle) * 216;
+        <motion.g
+          animate={reduceMotion ? undefined : { opacity: [0.78, 1, 0.78], scale: [0.99, 1.01, 0.99] }}
+          style={{ transformOrigin: "280px 280px" }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: 8, ease: "easeInOut", repeat: Infinity }
+          }
+        >
+          <circle cx="280" cy="280" r="216" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="280" cy="280" r="154" stroke="currentColor" strokeWidth="1.5" />
+          <path
+            d="M280 64v432M64 280h432M127 127l306 306M433 127 127 433"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="1.5"
+          />
+          {Array.from({ length: 24 }).map((_, index) => {
+            const angle = (index * Math.PI) / 12;
+            const x1 = 280 + Math.cos(angle) * 172;
+            const y1 = 280 + Math.sin(angle) * 172;
+            const x2 = 280 + Math.cos(angle) * 216;
+            const y2 = 280 + Math.sin(angle) * 216;
 
-          return (
-            <path
-              d={`M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`}
-              key={index}
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeWidth="1.5"
-            />
-          );
-        })}
-      </svg>
+            return (
+              <path
+                d={`M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`}
+                key={index}
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="1.5"
+              />
+            );
+          })}
+        </motion.g>
+      </motion.svg>
       <svg
         className="absolute -left-40 top-[42rem] h-[30rem] w-[30rem] text-primary opacity-[0.18]"
         fill="none"

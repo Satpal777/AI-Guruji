@@ -1,8 +1,15 @@
 import { openAIService } from "@/lib/server/ai-service";
+import {
+  getPreviousResponseId,
+  saveThreadResponse,
+} from "@/lib/server/ai-thread-store";
 import { aiRequestSchema, aiResponseSchema } from "@/lib/ai-contract";
+import { auth } from "@clerk/nextjs/server";
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
+  const { userId } = await auth.protect();
 
   const body = await req.json().catch(() => null);
   const parsedBody = aiRequestSchema.safeParse(body);
@@ -17,10 +24,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const message = await openAIService.assistant(parsedBody.data.question);
+  const threadId = parsedBody.data.threadId ?? randomUUID();
+  const previousResponseId = getPreviousResponseId(userId, threadId);
+  const { message, responseId } = await openAIService.assistant({
+    previousResponseId,
+    prompt: parsedBody.data.question,
+  });
+
+  saveThreadResponse({
+    previousResponseId: responseId,
+    threadId,
+    userId,
+  });
+
   const responseBody = aiResponseSchema.parse({
     message,
     status: "success",
+    threadId,
   });
 
   return NextResponse.json(responseBody);

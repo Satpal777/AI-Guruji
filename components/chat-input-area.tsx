@@ -18,7 +18,7 @@ export default function ChatInputArea({
   };
 
   return (
-    <div className="border-t border-border bg-surface/90 px-4 py-4 md:px-8">
+    <div className="shrink-0 border-t border-border bg-surface/90 px-4 py-4 md:px-8">
       <form
         onSubmit={handleSubmit}
         className="mx-auto max-w-3xl rounded-2xl border border-border bg-white p-2 transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2"
