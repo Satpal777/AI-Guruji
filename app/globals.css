@@ -96,21 +96,45 @@ a {
 }
 
 .motion-button {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    color-mix(in oklch, white 28%, transparent) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-position: 120% 0;
+  background-size: 240% 100%;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
   transition:
+    background-position 420ms var(--ease-out-expo),
     background-color 180ms var(--ease-out-quart),
     border-color 180ms var(--ease-out-quart),
     box-shadow 180ms var(--ease-out-quart),
     color 180ms var(--ease-out-quart),
     transform 180ms var(--ease-out-quart);
+  will-change: transform;
 }
 
-.motion-button:hover {
+.motion-button:hover:not(:disabled) {
+  background-position: -20% 0;
+  box-shadow: 0 8px 8px color-mix(in oklch, var(--navy) 10%, transparent);
   transform: translateY(-1px);
 }
 
-.motion-button:active {
+.motion-button:active:not(:disabled) {
   box-shadow: none;
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
+}
+
+.motion-button:disabled {
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+  will-change: auto;
 }
 
 .capability-card,
@@ -167,6 +191,23 @@ a {
   animation: chatIn 0.4s var(--ease-out-quint) both;
 }
 
+.typing-dot {
+  animation: typingPulse 1s var(--ease-out-quint) infinite both;
+  background: var(--accent);
+  border-radius: 999px;
+  display: block;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 240ms;
+}
+
 @keyframes chatIn {
   from {
     opacity: 0;
@@ -175,6 +216,19 @@ a {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typingPulse {
+  0%,
+  72%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0) scale(0.86);
+  }
+  36% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
   }
 }
 

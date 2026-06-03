@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { MotionButton } from "./motion-button";
 
 export default function ChatInputArea({
   onSendMessage,
@@ -41,8 +42,8 @@ export default function ChatInputArea({
               }
             }}
           />
-          <button
-            className="motion-button mb-1 mr-1 flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:bg-muted sm:px-5"
+          <MotionButton
+            className="mb-1 mr-1 flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:bg-muted sm:px-5"
             disabled={isThinking || !prompt.trim()}
             type="submit"
           >
@@ -54,7 +55,7 @@ export default function ChatInputArea({
             ) : (
               "Send"
             )}
-          </button>
+          </MotionButton>
         </div>
       </form>
       <div className="mx-auto mt-3 max-w-3xl text-center">

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { UserButton, useUser } from "@clerk/nextjs";
 import { GuruijiMark } from "./icons";
+import { MotionLink } from "./motion-button";
 
 export default function SiteHeader() {
   const { isLoaded, isSignedIn } = useUser();
@@ -44,21 +45,21 @@ export default function SiteHeader() {
             />
           ) : isSignedIn ? (
             <div className="flex items-center gap-3">
-              <Link
-                className="motion-button relative inline-flex items-center justify-center rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background sm:px-5"
+              <MotionLink
+                className="relative inline-flex items-center justify-center rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background sm:px-5"
                 href="/dashboard"
               >
                 Dashboard
-              </Link>
+              </MotionLink>
               <UserButton />
             </div>
           ) : (
-            <Link
-              className="motion-button relative inline-flex items-center justify-center rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background sm:px-5"
+            <MotionLink
+              className="relative inline-flex items-center justify-center rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background sm:px-5"
               href="/sign-in"
             >
               Log in
-            </Link>
+            </MotionLink>
           )}
         </div>
       </div>

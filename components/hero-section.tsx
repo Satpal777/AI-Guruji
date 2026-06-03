@@ -1,5 +1,6 @@
 import React from "react";
 import ChatStage from "./chat-stage";
+import { MotionLink } from "./motion-button";
 
 export default function HeroSection() {
   return (
@@ -19,18 +20,18 @@ export default function HeroSection() {
           there.
         </p>
         <div className="fade-in-up delay-300 mt-9 flex flex-col gap-3 sm:flex-row">
-          <a
-            className="motion-button inline-flex items-center justify-center rounded-full bg-navy px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
+          <MotionLink
+            className="inline-flex items-center justify-center rounded-full bg-navy px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-navy-deep focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
             href="#start"
           >
             Start a conversation
-          </a>
-          <a
-            className="motion-button inline-flex items-center justify-center rounded-full border border-border bg-surface px-7 py-4 text-sm font-bold text-foreground hover:border-accent hover:text-accent-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
+          </MotionLink>
+          <MotionLink
+            className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-7 py-4 text-sm font-bold text-foreground hover:border-accent hover:text-accent-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
             href="#capabilities"
           >
             See what it can do
-          </a>
+          </MotionLink>
         </div>
         <div className="fade-in-up delay-400 mt-10 flex flex-wrap gap-3 text-sm font-bold text-muted">
           <span className="rounded-full border border-border bg-surface px-4 py-2">
