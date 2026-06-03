@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
-import { ClerkProvider } from "@clerk/nextjs";
 
 const notoSans = Noto_Sans({
   variable: "--font-noto",
@@ -27,15 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${notoSans.variable} ${notoSansDevanagari.variable} h-full antialiased scroll-smooth`}
+    <ClerkProvider
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      signInFallbackRedirectUrl="/dashboard"
+      signUpFallbackRedirectUrl="/dashboard"
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/20 selection:text-navy-deep">
-        <ClerkProvider>
+      <html
+        lang="en"
+        className={`${notoSans.variable} ${notoSansDevanagari.variable} h-full antialiased scroll-smooth`}
+      >
+        <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/20 selection:text-navy-deep">
           {children}
-        </ClerkProvider>
-      </body>
-    </html>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

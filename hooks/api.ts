@@ -11,13 +11,20 @@ import {
 
 export async function askAi(input: AiRequestInput): Promise<AiResponse> {
   const payload = aiRequestSchema.parse(input);
+
   const response = await fetch("/api/ai", {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
+
+  if ([401, 403, 404].includes(response.status)) {
+    window.location.assign("/");
+    throw new Error("Unauthorized.");
+  }
 
   const json = await response.json().catch(() => null);
   const parsedResponse = aiResponseSchema.safeParse(json);
@@ -62,3 +69,4 @@ export function useAskAi() {
     isLoading,
   };
 }
+

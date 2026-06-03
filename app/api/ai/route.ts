@@ -3,6 +3,7 @@ import { aiRequestSchema, aiResponseSchema } from "@/lib/ai-contract";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
+
   const body = await req.json().catch(() => null);
   const parsedBody = aiRequestSchema.safeParse(body);
 
